@@ -1,6 +1,8 @@
+import uvm_pkg::*;
+`include "uvm_macros.svh"
+
 //1. ctrl registers
 class ctrl_reg extends uvm_reg;
-
   `uvm_object_utils(ctrl_reg)
 
   rand uvm_reg_field reserved;
@@ -17,7 +19,7 @@ class ctrl_reg extends uvm_reg;
     reserved.configure(this, 30, 2, "RO", 0, 0, 1, 0, 0);
 
     srst = uvm_reg_field::type_id::create("srst");
-    srst.configure(this, 1, 1, "W1P", 0, 0, 1, 0, 0);
+    srst.configure(this, 1, 1, "W1", 0, 0, 1, 0, 0);
 
     init = uvm_reg_field::type_id::create("init");
     init.configure(this, 1, 0, "RW", 0, 1, 1, 0, 0);
@@ -59,37 +61,6 @@ class mode_reg extends uvm_reg;
 
 endclass
 
-//2.mode reg
-class mode_reg extends uvm_reg;
-
-  `uvm_object_utils(mode_reg)
-
-  rand uvm_reg_field reserved;
-  rand uvm_reg_field loopback;
-  rand uvm_reg_field listen_only;
-  rand uvm_reg_field single_shot;
-
-  function new(string name = "mode_reg");
-    super.new(name, 32, UVM_NO_COVERAGE);
-  endfunction
-
-  virtual function void build();
-
-    reserved = uvm_reg_field::type_id::create("reserved");
-    reserved.configure(this, 29, 3, "RO", 0, 0, 1, 0, 0);
-
-    loopback = uvm_reg_field::type_id::create("loopback");
-    loopback.configure(this, 1, 1, "RW", 0, 0, 1, 0, 0);
-
-    listen_only = uvm_reg_field::type_id::create("listen_only");
-    listen_only.configure(this, 1, 0, "RW", 0, 0, 1, 0, 0);
-
-    single_shot = uvm_reg_field::type_id::create("single_shot");
-    single_shot.configure(this, 1, 2, "RW", 0, 0, 1, 0, 0);
-
-  endfunction
-
-endclass
 
 //3.btr reg
 
@@ -132,7 +103,7 @@ class btr_reg extends uvm_reg;
 
 endclass
 
-//4.cmd reg
+//4.cmd reg // modified - W1P
 
 class cmd_reg extends uvm_reg;
 
@@ -153,13 +124,13 @@ class cmd_reg extends uvm_reg;
     reserved.configure(this, 29, 3, "RO", 0, 0, 1, 0, 0);
 
     rxb_release = uvm_reg_field::type_id::create("rxb_release");
-    rxb_release.configure(this, 1, 2, "W1P", 0, 0, 1, 0, 0);
+    rxb_release.configure(this, 1, 2, "W1", 0, 0, 1, 0, 0);
 
     tx_abort = uvm_reg_field::type_id::create("tx_abort");
-    tx_abort.configure(this, 1, 1, "W1P", 0, 0, 1, 0, 0);
+    tx_abort.configure(this, 1, 1, "W1", 0, 0, 1, 0, 0);
 
     tx_request = uvm_reg_field::type_id::create("tx_request");
-    tx_request.configure(this, 1, 0, "W1P", 0, 0, 1, 0, 0);
+    tx_request.configure(this, 1, 0, "W1", 0, 0, 1, 0, 0);
 
   endfunction
 
@@ -701,13 +672,34 @@ class afmr1_reg extends uvm_reg;
 endclass
 
 //20. afir 1
-class afmr1_reg extends uvm_reg;
+class afir1_reg extends uvm_reg;
 
-  `uvm_object_utils(afmr1_reg)
+  `uvm_object_utils(afir1_reg)
+
+  rand uvm_reg_field identifier;
+
+  function new(string name = "afir1_reg");
+    super.new(name, 32, UVM_NO_COVERAGE);
+  endfunction
+
+  virtual function void build();
+
+    identifier = uvm_reg_field::type_id::create("identifier");
+    identifier.configure(this, 32, 0, "RW", 0, 0, 1, 0, 0);
+
+  endfunction
+
+endclass
+
+//21 afmr2
+
+class afmr2_reg extends uvm_reg;
+
+  `uvm_object_utils(afmr2_reg)
 
   rand uvm_reg_field mask;
 
-  function new(string name = "afmr1_reg");
+  function new(string name = "afmr2_reg");
     super.new(name, 32, UVM_NO_COVERAGE);
   endfunction
 
@@ -720,3 +712,67 @@ class afmr1_reg extends uvm_reg;
 
 endclass
 
+//22 afir2
+
+class afir2_reg extends uvm_reg;
+
+  `uvm_object_utils(afir2_reg)
+
+  rand uvm_reg_field identifier;
+
+  function new(string name = "afir2_reg");
+    super.new(name, 32, UVM_NO_COVERAGE);
+  endfunction
+
+  virtual function void build();
+
+    identifier = uvm_reg_field::type_id::create("identifier");
+    identifier.configure(this, 32, 0, "RW", 0, 0, 1, 0, 0);
+
+  endfunction
+
+endclass
+
+//23 afmr3
+
+class afmr3_reg extends uvm_reg;
+
+  `uvm_object_utils(afmr3_reg)
+
+  rand uvm_reg_field mask;
+
+  function new(string name = "afmr3_reg");
+    super.new(name, 32, UVM_NO_COVERAGE);
+  endfunction
+
+  virtual function void build();
+
+    mask = uvm_reg_field::type_id::create("mask");
+    mask.configure(this, 32, 0, "RW", 0, 0, 1, 0, 0);
+
+  endfunction
+
+endclass
+
+//24 afir3
+
+// AFIR3 register
+
+class afir3_reg extends uvm_reg;
+
+  `uvm_object_utils(afir3_reg)
+
+  rand uvm_reg_field identifier;
+
+  function new(string name = "afir3_reg");
+    super.new(name, 32, UVM_NO_COVERAGE);
+  endfunction
+
+  virtual function void build();
+
+    identifier = uvm_reg_field::type_id::create("identifier");
+    identifier.configure(this, 32, 0, "RW", 0, 0, 1, 0, 0);
+
+  endfunction
+
+endclass
