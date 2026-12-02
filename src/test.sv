@@ -1,5 +1,5 @@
 class test extends uvm_test;
-  `uvm_component_utils(fifo_test)
+  `uvm_component_utils(test)
   
   environment env;
   virtual_sequence v_seq;
