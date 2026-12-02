@@ -34,7 +34,7 @@ class apb_active_monitor extends uvm_monitor;
       item.pstrb   = vif.mon_cb.PSTRB;
       item.prdata  = vif.mon_cb.PRDATA;
       item.pslverr = vif.mon_cb.PSLVERR;
-      `uvm_info("APB_MON",$sformatf("pwrite=%0d paddr=%0h pwdata=%0d pstrb=%0d prdata=%0d",item.pwrite,item.paddr,item.pwdata,item.pstrb,item.prdata),UVM_LOW)
+      `uvm_info("APB_MON",$sformatf("pwrite=%0d paddr=0x%02h pwdata=0x%02h pstrb=%0d prdata=%0d",item.pwrite,item.paddr,item.pwdata,item.pstrb,item.prdata),UVM_LOW)
       ap_port.write(item);
       $display("-------------------------------------------------------");
       repeat(2) @(vif.mon_cb);
