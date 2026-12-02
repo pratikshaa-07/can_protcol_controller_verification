@@ -35,13 +35,13 @@ task drv();
   vif.drv_cb.PWRITE  <= req.pwrite;
   vif.drv_cb.PWDATA  <= req.pwrite ? req.pwdata : '0;
   vif.drv_cb.PSTRB   <= req.pstrb;
-  `uvm_info("APB_DRV",$sformatf("pwrite=%0d paddr=%0h pwdata=%0d pstrb=%0d",req.pwrite,req.paddr,req.pwdata,req.pstrb),UVM_LOW)
+  `uvm_info("APB_DRV",$sformatf("pwrite=%0d paddr=0x%02h pwdata=0x%02h pstrb=%0d",req.pwrite,req.paddr,req.pwdata,req.pstrb),UVM_LOW)
   @(vif.drv_cb);                            
   vif.drv_cb.PENABLE <= 1;
   wait(vif.drv_cb.PREADY);  
   req.prdata  = vif.drv_cb.PRDATA;           
   req.pslverr = vif.drv_cb.PSLVERR;
-  `uvm_info("APB_DRV",$sformatf("prdata=%0d pslverr=%b",req.prdata,req.pslverr),UVM_LOW)
+  `uvm_info("APB_DRV",$sformatf("prdata=0x%02h pslverr=%b",req.prdata,req.pslverr),UVM_LOW)
   @(vif.drv_cb);
   vif.drv_cb.PSEL    <= 0;
   vif.drv_cb.PENABLE <= 0;
